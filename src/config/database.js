@@ -5,6 +5,7 @@ const { runCourseMigration } = require("../models/course.model");
 const { runUnitMigration } = require("../models/unit.model");
 const { runChapterMigration } = require("../models/chapter.model");
 const { runStudentMigration } = require("../models/student.model");
+const { runLectureMigration } = require("../models/lecture.model");
 
 const DB_PATH = process.env.DB_PATH || "./database.sqlite";
 
@@ -22,15 +23,16 @@ function initDb() {
 
     // Enable WAL mode for better concurrent read performance
     db.pragma("journal_mode = WAL");
-    // Enforce foreign keys — SQLite disables them by default
+    // enforce foreign keys as SQLite disables them by default
     db.pragma("foreign_keys = ON");
 
-    // Order matters — child tables must run after their parent
+    // the order matters here sp child tables must run after their parent
     runUserMigration(db);
     runStudentMigration(db);
     runCourseMigration(db);
     runUnitMigration(db);    // depends on course
     runChapterMigration(db); // depends on unit
+    runLectureMigration(db); // depends on 4 tables
 
     console.log("Database initialized at", DB_PATH);
     return db;
