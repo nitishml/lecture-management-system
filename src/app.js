@@ -6,6 +6,7 @@ const morgan = require('morgan');
 const authRoutes = require("./routes/auth.routes");
 const courseRoutes = require("./routes/course.routes");
 const unitRoutes = require("./routes/unit.routes");
+const chapterRoutes = require("./routes/chapter.routes");
 
 const app = express();
 
@@ -21,7 +22,7 @@ app.use(morgan(':method :url :status :res[content-length] - :response-time ms'))
 app.use("/api/auth", authRoutes);
 app.use("/api/course", courseRoutes);
 app.use("/api/unit", unitRoutes);
-
+app.use("/api/chapter", chapterRoutes);
 // ─── 404 Handler ─────────────────────────────────────────────────────────────
 
 app.use((req, res) => {

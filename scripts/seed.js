@@ -37,12 +37,38 @@ const SEED_COURSES = [
             {
                 title: "Linear Data Structures",
                 displayOrder: 1,
-                chapters: ["Arrays & Strings", "Linked Lists", "Stacks & Queues"],
+                chapters: [
+                    {
+                        title: "Arrays & Strings",
+                        displayOrder: 1,
+                    },
+                    {
+                        "title": "Linked Lists",
+                        displayOrder: 2,
+                    },
+                    {
+                        "title": "Stacks & Queues",
+                        displayOrder: 3,
+                    }
+                ]
             },
             {
                 title: "Non-Linear Data Structures",
                 displayOrder: 2,
-                chapters: ["Trees", "Graphs", "Heaps"],
+                chapters: [
+                    {
+                        title: "Trees",
+                        displayOrder: 1,
+                    },
+                    {
+                        title: "Graphs",
+                        displayOrder: 2,
+                    },
+                    {
+                        title: "Heaps",
+                        displayOrder: 3,
+                    }
+                ]
             },
         ],
     },
@@ -53,12 +79,38 @@ const SEED_COURSES = [
             {
                 title: "Process Management",
                 displayOrder: 1,
-                chapters: ["Processes & Threads", "CPU Scheduling", "Deadlocks"],
+                chapters: [
+                    {
+                        title: "Processes & Threads",
+                        displayOrder: 1,
+                    },
+                    {
+                        title: "CPU Scheduling",
+                        displayOrder: 2,
+                    },
+                    {
+                        title: "Deadlock",
+                        displayOrder: 3,
+                    }
+                ],
             },
             {
                 title: "Memory Management",
                 displayOrder: 2,
-                chapters: ["Paging", "Segmentation", "Virtual Memory"],
+                chapters: [
+                    {
+                        title: "Paging",
+                        displayOrder: 1,
+                    },
+                    {
+                        title: "Segmentation",
+                        displayOrder: 2,
+                    },
+                    {
+                        title: "Virtual Memory",
+                        displayOrder: 3,
+                    }
+                ],
             },
         ],
     },
@@ -69,12 +121,38 @@ const SEED_COURSES = [
             {
                 title: "Laws of Thermodynamics",
                 displayOrder: 1,
-                chapters: ["Zeroth & First Law", "Second Law", "Third Law"],
+                chapters: [
+                    {
+                        title: "Zeroth & First Law",
+                        displayOrder: 1,
+                    },
+                    {
+                        title: "Second Law",
+                        displayOrder: 2,
+                    },
+                    {
+                        title: "Third Law",
+                        displayOrder: 3,
+                    }
+                ],
             },
             {
                 title: "Heat Transfer",
                 displayOrder: 2,
-                chapters: ["Conduction", "Convection", "Radiation"],
+                chapters: [
+                    {
+                        title: "Conduction",
+                        displayOrder: 1,
+                    },
+                    {
+                        title: "Convection",
+                        displayOrder: 2,
+                    },
+                    {
+                        title: "Radiation",
+                        displayOrder: 3,
+                    }
+                ],
             },
         ],
     },
@@ -131,7 +209,7 @@ function seedCourses(db) {
 
             for (const chapter of unit.chapters) {
                 tryInsert(`    chapter "${chapter}"`, () =>
-                    createChapter(db, { title: chapter, unitId })
+                    createChapter(db, { title: chapter.title, unitId, displayOrder: chapter.displayOrder })
                 );
             }
         }

@@ -53,13 +53,13 @@ function create(req, res) {
 
 function update(req, res) {
     try {
-        const { title, courseId } = req.body;
+        const { title, courseId, displayOrder } = req.body;
 
         // Verify new parent course exists if courseId is being changed
         const course = getCourseById(getDb(), courseId);
         if (!course) return res.status(404).json({ message: "Course not found" });
 
-        const changes = updateUnit(getDb(), req.params.id, { title, courseId });
+        const changes = updateUnit(getDb(), req.params.id, { title, courseId, displayOrder });
         if (!changes) return res.status(404).json({ message: "Unit not found" });
         return res.status(200).json({ message: "Unit updated" });
     } catch (err) {
