@@ -8,6 +8,7 @@ const courseRoutes = require("./routes/course.routes");
 const unitRoutes = require("./routes/unit.routes");
 const chapterRoutes = require("./routes/chapter.routes");
 const lectureRoutes = require("./routes/lecture.routes");
+const attendanceRoutes = require("./routes/attendance.routes");
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use("/api/course", courseRoutes);
 app.use("/api/unit", unitRoutes);
 app.use("/api/chapter", chapterRoutes);
 app.use("/api/lecture", lectureRoutes);
+app.use("/api/attendance", attendanceRoutes);
 
 // ─── 404 Handler ─────────────────────────────────────────────────────────────
 

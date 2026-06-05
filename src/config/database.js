@@ -6,6 +6,7 @@ const { runUnitMigration } = require("../models/unit.model");
 const { runChapterMigration } = require("../models/chapter.model");
 const { runStudentMigration } = require("../models/student.model");
 const { runLectureMigration } = require("../models/lecture.model");
+const { runAttendanceMigration } = require("../models/attendance.model");
 
 const DB_PATH = process.env.DB_PATH || "./database.sqlite";
 
@@ -33,7 +34,7 @@ function initDb() {
     runUnitMigration(db);    // depends on course
     runChapterMigration(db); // depends on unit
     runLectureMigration(db); // depends on 4 tables
-
+    runAttendanceMigration(db); // depends on 2 tables
     console.log("Database initialized at", DB_PATH);
     return db;
 }
