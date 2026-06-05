@@ -1,6 +1,10 @@
 const Database = require("better-sqlite3");
 const path = require("path");
 const { runUserMigration } = require("../models/user.model");
+const { runCourseMigration } = require("../models/course.model");
+const { runUnitMigration } = require("../models/unit.model");
+const { runChapterMigration } = require("../models/chapter.model");
+const { runStudentMigration } = require("../models/student.model");
 
 const DB_PATH = process.env.DB_PATH || "./database.sqlite";
 
@@ -21,7 +25,12 @@ function initDb() {
     // Enforce foreign keys — SQLite disables them by default
     db.pragma("foreign_keys = ON");
 
+    // Order matters — child tables must run after their parent
     runUserMigration(db);
+    runStudentMigration(db);
+    runCourseMigration(db);
+    runUnitMigration(db);    // depends on course
+    runChapterMigration(db); // depends on unit
 
     console.log("Database initialized at", DB_PATH);
     return db;

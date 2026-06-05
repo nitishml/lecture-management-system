@@ -1,8 +1,11 @@
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
+const morgan = require('morgan');
 
 const authRoutes = require("./routes/auth.routes");
+const courseRoutes = require("./routes/course.routes");
+const unitRoutes = require("./routes/unit.routes");
 
 const app = express();
 
@@ -11,10 +14,13 @@ const app = express();
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms'))
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 
 app.use("/api/auth", authRoutes);
+app.use("/api/course", courseRoutes);
+app.use("/api/unit", unitRoutes);
 
 // ─── 404 Handler ─────────────────────────────────────────────────────────────
 

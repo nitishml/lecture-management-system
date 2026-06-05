@@ -1,4 +1,4 @@
-require("dotenv").config();
+require("dotenv").config({ debug: true });
 const app = require("./src/app");
 const { initDb } = require("./src/config/database");
 
